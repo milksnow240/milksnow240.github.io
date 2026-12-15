@@ -6,7 +6,7 @@
   <meta name="description" content="Chenxing Yan is an artificial intelligence undergraduate interested in computer vision, generative models, and scientific applications of machine learning.">
   <meta name="theme-color" content="#ffffff">
   <title>Chenxing Yan</title>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <main class="page">
@@ -41,12 +41,82 @@
     </section>
 
     <section aria-labelledby="background-heading">
-      <div class="section-heading"><h2 id="background-heading">background</h2><span>Education &amp; experience</span></div>
-      <div class="background-grid">
-        <div><h3>Education</h3><p class="entry-title">Xi’an Jiaotong-Liverpool University</p><p class="detail">Artificial Intelligence (Advanced Industrial Artificial Intelligence)<br>Sep 2025 — Jul 2029, expected</p><p>Overall weighted average: 80/100 (First Class). Recipient of the University Academic Excellence Award, recognizing performance in the top 5% of the major.</p></div>
-        <div><h3>Experience</h3><p class="entry-title">AI Algorithm Intern</p><p class="detail">Bochu Electronic Technology <span aria-hidden="true">·</span> Jun — Aug 2026</p><p>Supported industrial computer vision development and testing, including image preprocessing, marker detection, camera calibration, and positioning error analysis.</p><p class="entry-title second-entry">Data Operations Intern</p><p class="detail">Hangzhou Fuyang Huiyi Electromechanical Equipment <span aria-hidden="true">·</span> Jan — Feb 2026</p><p>Used Excel and Python to clean purchase records and visualize customer and product data.</p></div>
+      <div class="section-heading"><h2 id="background-heading">background</h2></div>
+      <div class="resume">
+        <nav aria-label="Background">
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#awards">Awards</a>
+        </nav>
+        <div class="cards">
+          <article id="experience">
+            <h3>Experience</h3>
+            <div class="entry">
+              <div class="when"><span>Jun – Aug 2026</span>Shanghai, China</div>
+              <div>
+                <h4>Bochu Electronic Technology</h4>
+                <p>AI Algorithm Intern</p>
+                <p>Used Python and OpenCV to test marker detection and measure positioning errors across different lighting conditions and materials.</p>
+              </div>
+            </div>
+            <div class="entry">
+              <div class="when"><span>Jan – Feb 2026</span>Hangzhou, China</div>
+              <div>
+                <h4>Hangzhou Fuyang Huiyi Electromechanical Equipment</h4>
+                <p>Data Operations Intern</p>
+                <p>Cleaned purchase records in Python and Excel and visualized customer spending by product.</p>
+              </div>
+            </div>
+          </article>
+          <article id="education">
+            <h3>Education</h3>
+            <div class="entry">
+              <div class="when"><span>Sep 2025 – Jul 2029<br>(expected)</span>Suzhou, China
+                <img src="xjtlu.svg" width="132" height="20" alt="">
+              </div>
+              <div>
+                <h4>Xi’an Jiaotong-Liverpool University</h4>
+                <p>Artificial Intelligence (Advanced Industrial Artificial Intelligence)</p>
+                <p>Overall weighted average of 80/100 (First Class).</p>
+              </div>
+            </div>
+          </article>
+          <article id="awards">
+            <h3>Awards</h3>
+            <div class="entry">
+              <div class="when"><span>2026/27</span></div>
+              <div>
+                <h4>University Academic Excellence Award</h4>
+                <p>Xi’an Jiaotong-Liverpool University</p>
+                <p>Top 5% in my major.</p>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
+    <script>
+      const links = [...document.querySelectorAll('.resume nav a')];
+      const cards = links.map(link => document.querySelector(link.hash));
+      let threshold;
+      function positionSections() {
+        // Keep the last section reachable even on tall screens.
+        const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
+        threshold = Math.max(70, cards.at(-1).getBoundingClientRect().top - remaining + 2);
+        cards[0].parentElement.style.setProperty('--offset', (threshold - 2) + 'px');
+        highlightSection();
+      }
+      function highlightSection() {
+        const index = cards.findLastIndex(card => card.getBoundingClientRect().top <= threshold);
+        links.forEach((link, i) => {
+          if (i === Math.max(0, index)) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+      addEventListener('scroll', highlightSection, {passive: true});
+      addEventListener('resize', positionSections);
+      positionSections();
+    </script>
 
     <section aria-labelledby="skills-heading" class="skills-section">
       <div class="section-heading"><h2 id="skills-heading">tools &amp; skills</h2><span>Selected</span></div>
